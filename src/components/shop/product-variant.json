@@ -20,6 +20,10 @@
     "inStock": {
       "type": "boolean",
       "default": true
+    },
+    "ean": {
+      "type": "string",
+      "regex": "^[0-9]{8,14}$"
     }
   }
 }

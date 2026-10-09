@@ -158,6 +158,23 @@
     "sortOrder": {
       "type": "integer",
       "default": 0
+    },
+    "ean": {
+      "type": "string",
+      "regex": "^[0-9]{8,14}$"
+    },
+    "productNo": {
+      "type": "string"
+    },
+    "heurekaCategory": {
+      "type": "string"
+    },
+    "zboziCategory": {
+      "type": "string"
+    },
+    "excludeFromFeed": {
+      "type": "boolean",
+      "default": false
     }
   }
 }

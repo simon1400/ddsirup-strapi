@@ -74,6 +74,38 @@
     },
     "claimsEmail": {
       "type": "email"
+    },
+    "feedBrand": {
+      "type": "string",
+      "default": "DD Sirup"
+    },
+    "feedHeurekaCategory": {
+      "type": "string",
+      "default": "Heureka.cz | Jídlo a nápoje | Nápoje | Sirupy"
+    },
+    "feedZboziCategory": {
+      "type": "string",
+      "default": "Jídlo a nápoje | Nápoje | Sirupy"
+    },
+    "feedDeliveryDays": {
+      "type": "integer",
+      "default": 0,
+      "min": 0
+    },
+    "feedDeliveryId": {
+      "type": "string",
+      "default": "MESSENGER"
+    },
+    "feedDeliveryPrice": {
+      "type": "decimal",
+      "default": 162
+    },
+    "feedDeliveryPriceCod": {
+      "type": "decimal"
+    },
+    "feedFreeDeliveryFrom": {
+      "type": "decimal",
+      "default": 999
     }
   }
 }

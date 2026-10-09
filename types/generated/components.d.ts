@@ -225,7 +225,21 @@ export interface ShopCalculation extends Struct.ComponentSchema {
   attributes: {
     amount: Schema.Attribute.Integer & Schema.Attribute.Required;
     beverageName: Schema.Attribute.Enumeration<
-      ['limon\u00E1da', 'koktejl', 'jogurt']
+      [
+        'limon\u00E1da',
+        'koktejl',
+        'jogurt',
+        'k\u00E1va',
+        'hork\u00FD n\u00E1poj',
+        'espresso tonic',
+        'ice tea',
+        'shoty',
+        'nealko drinky',
+        'soda',
+        'americk\u00E1 limon\u00E1da',
+        'chupito',
+        'matcha',
+      ]
     > &
       Schema.Attribute.Required;
   };
@@ -240,7 +254,21 @@ export interface ShopDirections extends Struct.ComponentSchema {
     addIn: Schema.Attribute.String;
     amount: Schema.Attribute.String & Schema.Attribute.Required;
     beverageName: Schema.Attribute.Enumeration<
-      ['Limon\u00E1da', 'Koktejl', 'Jogurt']
+      [
+        'Limon\u00E1da',
+        'Koktejl',
+        'Jogurt',
+        'K\u00E1va',
+        'Hork\u00FD n\u00E1poj',
+        'Espresso tonic',
+        'Ice tea',
+        'Shoty',
+        'Nealko drinky',
+        'Soda',
+        'Americk\u00E1 limon\u00E1da',
+        'Chupito',
+        'Matcha',
+      ]
     > &
       Schema.Attribute.Required;
   };
@@ -314,6 +342,7 @@ export interface ShopProductVariant extends Struct.ComponentSchema {
     icon: 'layer';
   };
   attributes: {
+    ean: Schema.Attribute.String;
     inStock: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
     name: Schema.Attribute.String & Schema.Attribute.Required;
     price: Schema.Attribute.Decimal;

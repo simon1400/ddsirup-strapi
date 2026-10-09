@@ -669,6 +669,26 @@ export interface ApiGlobalInfoGlobalInfo extends Struct.SingleTypeSchema {
       Schema.Attribute.Private;
     dic: Schema.Attribute.String;
     email: Schema.Attribute.Email;
+    feedBrand: Schema.Attribute.String & Schema.Attribute.DefaultTo<'DD Sirup'>;
+    feedDeliveryDays: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      > &
+      Schema.Attribute.DefaultTo<0>;
+    feedDeliveryId: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'MESSENGER'>;
+    feedDeliveryPrice: Schema.Attribute.Decimal &
+      Schema.Attribute.DefaultTo<162>;
+    feedDeliveryPriceCod: Schema.Attribute.Decimal;
+    feedFreeDeliveryFrom: Schema.Attribute.Decimal &
+      Schema.Attribute.DefaultTo<999>;
+    feedHeurekaCategory: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Heureka.cz | J\u00EDdlo a n\u00E1poje | N\u00E1poje | Sirupy'>;
+    feedZboziCategory: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'J\u00EDdlo a n\u00E1poje | N\u00E1poje | Sirupy'>;
     gtmId: Schema.Attribute.String;
     ico: Schema.Attribute.String;
     invoiceNextNumber: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<1>;
@@ -727,7 +747,6 @@ export interface ApiHomepageHomepage extends Struct.SingleTypeSchema {
       Schema.Attribute.Private;
     partnersNumber: Schema.Attribute.Integer;
     publishedAt: Schema.Attribute.DateTime;
-    reviews: Schema.Attribute.Relation<'oneToMany', 'api::review.review'>;
     sections: Schema.Attribute.DynamicZone<
       [
         'sections.products-slider',
@@ -846,6 +865,8 @@ export interface ApiOrderOrder extends Struct.CollectionTypeSchema {
     customerLastName: Schema.Attribute.String & Schema.Attribute.Required;
     customerPhone: Schema.Attribute.String;
     discountAmount: Schema.Attribute.Decimal & Schema.Attribute.DefaultTo<0>;
+    fbc: Schema.Attribute.String;
+    fbp: Schema.Attribute.String;
     invoiceNumber: Schema.Attribute.String & Schema.Attribute.Unique;
     invoicePdf: Schema.Attribute.Media<'files'>;
     items: Schema.Attribute.Component<'shop.order-item', true> &
@@ -976,6 +997,10 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
         },
         number
       >;
+    ean: Schema.Attribute.String;
+    excludeFromFeed: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    heurekaCategory: Schema.Attribute.String;
     images: Schema.Attribute.Media<'images', true>;
     infoBoxes: Schema.Attribute.Component<'shop.product-info-box', true> &
       Schema.Attribute.SetPluginOptions<{
@@ -1016,13 +1041,13 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
         },
         number
       >;
+    productNo: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
     recipes: Schema.Attribute.Relation<'manyToMany', 'api::recipe.recipe'>;
     relatedProducts: Schema.Attribute.Relation<
       'manyToMany',
       'api::product.product'
     >;
-    reviews: Schema.Attribute.Relation<'manyToMany', 'api::review.review'>;
     seo: Schema.Attribute.Component<'shared.seo', false> &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
@@ -1030,6 +1055,7 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
         };
       }>;
     slug: Schema.Attribute.UID<'name'> & Schema.Attribute.Required;
+    sortOrder: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1038,6 +1064,7 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
       'api::product-usage.product-usage'
     >;
     variants: Schema.Attribute.Component<'shop.product-variant', true>;
+    zboziCategory: Schema.Attribute.String;
   };
 }
 
@@ -1100,7 +1127,6 @@ export interface ApiReviewReview extends Struct.CollectionTypeSchema {
       'api::review.review'
     > &
       Schema.Attribute.Private;
-    products: Schema.Attribute.Relation<'manyToMany', 'api::product.product'>;
     publishedAt: Schema.Attribute.DateTime;
     review: Schema.Attribute.RichText &
       Schema.Attribute.Required &
@@ -1261,7 +1287,9 @@ export interface ApiWithdrawalRequestWithdrawalRequest
     draftAndPublish: false;
   };
   attributes: {
-    bankAccount: Schema.Attribute.String & Schema.Attribute.Required;
+    bankAccount: Schema.Attribute.String;
+    conditionsConfirmed: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1281,8 +1309,6 @@ export interface ApiWithdrawalRequestWithdrawalRequest
     > &
       Schema.Attribute.DefaultTo<'new'>;
     returnedItems: Schema.Attribute.Text;
-    unopenedConfirmed: Schema.Attribute.Boolean &
-      Schema.Attribute.DefaultTo<false>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
